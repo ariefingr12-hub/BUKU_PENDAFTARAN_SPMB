@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Pendaftaran SPMB 2026 - SDN 21 SANGGALEA</title>
+    <style>
+        :root {
+            --primary-color: #2E7D32; 
+            --secondary-color: #4CAF50;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .logo-preview {
+            max-height: 80px;
+            margin-bottom: 10px;
+            display: none; /* Disembunyikan sampai ada gambar diupload */
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .upload-section {
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-section input[type="file"] {
+            padding: 5px;
+            border: none;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .card-header h3 {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1B5E20;
+        }
+
+        .btn-delete {
+            background-color: #d32f2f;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn-delete:hover {
+            background-color: #b71c1c;
+        }
+
+        .btn-print {
+            background-color: #1976D2;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-print:hover {
+            background-color: #1565C0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-style: italic;
+        }
+
+        /* --- KODE KHUSUS UNTUK CETAK (PRINT) --- */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important; /* Sembunyikan form, tombol, dan area upload saat mencetak */
+            }
+            .card {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+            }
+            header {
+                box-shadow: none;
+                background-color: transparent;
+                color: black;
+                border-bottom: 2px solid black;
+                border-radius: 0;
+                padding-bottom: 10px;
+            }
+            th {
+                background-color: #f2f2f2;
+                color: black;
+                -webkit-print-color-adjust: exact;
+            }
+            @page {
+                size: landscape; /* Otomatis format kertas mendatar saat dicetak */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="upload-section no-print">
+        <label for="logoUpload"><strong>Atur Logo Sekolah:</strong></label>
+        <input type="file" id="logoUpload" accept="image/*">
+        <small style="color: #666;">(Maks disarankan: 2MB. Logo tersimpan otomatis di browser)</small>
+    </div>
+
+    <header id="cetakHeader">
+        <img id="schoolLogo" class="logo-preview" alt="Logo Sekolah">
+        <h1>BUKU PENDAFTARAN SPMB TAHUN 2026</h1>
+        <h2>UPTD SDN 21 SANGGALEA</h2>
+    </header>
+
+    <div class="card no-print">
+        <div class="card-header">
+            <h3>Formulir Pendaftaran Siswa Baru</h3>
+        </div>
+        <form id="spmbForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="noDaftar">Nomor Pendaftaran</label>
+                    <input type="text" id="noDaftar" placeholder="Contoh: 2026-001" required>
+                </div>
+                <div class="form-group">
+                    <label for="namaLengkap">Nama Lengkap Siswa</label>
+                    <input type="text" id="namaLengkap" placeholder="Masukkan nama lengkap" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="jenisKelamin">Jenis Kelamin</label>
+                    <select id="jenisKelamin" required>
+                        <option value="">-- Pilih Jenis Kelamin --</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ttl">Tempat, Tanggal Lahir</label>
+                    <input type="text" id="ttl" placeholder="Contoh: Makassar, 15 Agustus 2019" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="namaOrtu">Nama Orang Tua / Wali</label>
+                    <input type="text" id="namaOrtu" placeholder="Masukkan nama Ayah/Ibu/Wali" required>
+                </div>
+                <div class="form-group">
+                    <label for="asalTK">Asal Sekolah (TK/PAUD)</label>
+                    <input type="text" id="asalTK" placeholder="Kosongkan jika tidak ada">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="noHP">No. HP / WhatsApp (Aktif)</label>
+                    <input type="text" id="noHP" placeholder="Contoh: 081234567890" required>
+                </div>
+                <div class="form-group">
+                    <label for="petugas">Nama Petugas Penerima</label>
+                    <input type="text" id="petugas" placeholder="Nama Panitia/Petugas" required>
+                </div>
+            </div>
+
+            <button type="submit">Simpan Data Pendaftaran</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Daftar Calon Peserta Didik Baru</h3>
+            <button class="btn-print no-print" onclick="cetakLaporan()">🖨️ Cetak Buku Laporan</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>No. Daftar</th>
+                        <th>Nama Lengkap</th>
+                        <th>L/P</th>
+                        <th>Tempat, Tgl Lahir</th>
+                        <th>Nama Ortu</th>
+                        <th>No. HP</th>
+                        <th>Petugas Penerima</th>
+                        <th class="no-print">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- FITUR UPLOAD & SIMPAN LOGO ---
+    const logoUpload = document.getElementById('logoUpload');
+    const schoolLogo = document.getElementById('schoolLogo');
+
+    // Cek apakah logo sudah ada di Local Storage
+    const savedLogo = localStorage.getItem('spmb_sdn21_logo');
+    if (savedLogo) {
+        schoolLogo.src = savedLogo;
+        schoolLogo.style.display = 'inline-block';
+    }
+
+    // Event ketika petugas memilih gambar logo
+    logoUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const base64Image = event.target.result;
+                schoolLogo.src = base64Image;
+                schoolLogo.style.display = 'inline-block';
+                // Simpan logo ke Local Storage
+                localStorage.setItem('spmb_sdn21_logo', base64Image);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // --- FITUR DATA PENDAFTARAN ---
+    let dataPendaftar = JSON.parse(localStorage.getItem('spmb_sdn21_2026')) || [];
+
+    const form = document.getElementById('spmbForm');
+    const tableBody = document.getElementById('tableBody');
+
+    // Fungsi untuk menampilkan data ke tabel
+    function renderTable() {
+        tableBody.innerHTML = ''; 
+
+        if (dataPendaftar.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="8" class="empty-state">Belum ada data pendaftar.</td></tr>`;
+            return;
+        }
+
+        dataPendaftar.forEach((siswa, index) => {
+            const tr = document.createElement('tr');
+            
+            tr.innerHTML = `
+                <td><strong>${siswa.noDaftar}</strong></td>
+                <td>${siswa.namaLengkap}</td>
+                <td>${siswa.jenisKelamin === 'Laki-laki' ? 'L' : 'P'}</td>
+                <td>${siswa.ttl}</td>
+                <td>${siswa.namaOrtu}</td>
+                <td>${siswa.noHP}</td>
+                <td>${siswa.petugas}</td>
+                <td class="no-print">
+                    <button class="btn-delete" onclick="hapusData(${index})">Hapus</button>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+        });
+    }
+
+    // Event Listener saat form disubmit
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Ambil nilai dari input, termasuk input baru
+        const siswaBaru = {
+            noDaftar: document.getElementById('noDaftar').value,
+            namaLengkap: document.getElementById('namaLengkap').value,
+            jenisKelamin: document.getElementById('jenisKelamin').value,
+            ttl: document.getElementById('ttl').value,
+            namaOrtu: document.getElementById('namaOrtu').value,
+            asalTK: document.getElementById('asalTK').value,
+            noHP: document.getElementById('noHP').value,
+            petugas: document.getElementById('petugas').value
+        };
+
+        dataPendaftar.push(siswaBaru);
+        localStorage.setItem('spmb_sdn21_2026', JSON.stringify(dataPendaftar));
+
+        form.reset();
+        renderTable();
+        alert('Data pendaftar berhasil disimpan!');
+    });
+
+    // Fungsi untuk menghapus data
+    function hapusData(index) {
+        const konfirmasi = confirm(`Yakin ingin menghapus data ${dataPendaftar[index].namaLengkap}?`);
+        if (konfirmasi) {
+            dataPendaftar.splice(index, 1);
+            localStorage.setItem('spmb_sdn21_2026', JSON.stringify(dataPendaftar));
+            renderTable();
+        }
+    }
+
+    // --- FITUR CETAK (PRINT) ---
+    function cetakLaporan() {
+        if (dataPendaftar.length === 0) {
+            alert("Belum ada data untuk dicetak.");
+            return;
+        }
+        window.print();
+    }
+
+    // Render tabel pertama kali
+    renderTable();
+</script>
+
+</body>
+</html>
